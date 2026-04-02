@@ -15,7 +15,8 @@ ATopDownMover::ATopDownMover()
     // Set this pawn to call Tick() every frame
     PrimaryActorTick.bCanEverTick = true;
 
-
+    FVector centerLocation ( 0, 0, 0);
+    SetActorLocation(centerLocation);
 
     // Do NOT possess (to avoid limiting it to one object)
     AutoPossessPlayer = EAutoReceiveInput::Disabled;
@@ -105,6 +106,26 @@ void ATopDownMover::Tick(float DeltaTime)
             break;
         case EMoveDirection::Left:
             MovementStep.Y = -1.0f;
+            break;
+            // Movimientos diagonales
+        case EMoveDirection::UpLeft:      // Arriba + Izquierda
+            MovementStep.X = 1.0f;      
+            MovementStep.Y = -1.0f;      
+            break;
+
+        case EMoveDirection::UpRight:     // Arriba + Derecha
+            MovementStep.X = 1.0f;       
+            MovementStep.Y = 1.0f;        
+            break;
+
+        case EMoveDirection::DownLeft:    // Abajo + Izquierda
+            MovementStep.X = -1.0f;      
+            MovementStep.Y = -1.0f;      
+            break;
+
+        case EMoveDirection::DownRight:   // Abajo + Derecha
+            MovementStep.X = -1.0f;       
+            MovementStep.Y = 1.0f;        
             break;
         }
 

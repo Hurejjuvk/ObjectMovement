@@ -13,7 +13,11 @@ enum class EMoveDirection : uint8
 	Up      UMETA(DisplayName = "Up"),
 	Down    UMETA(DisplayName = "Down"),
 	Left    UMETA(DisplayName = "Left"),
-	Right   UMETA(DisplayName = "Right")
+	Right   UMETA(DisplayName = "Right"),
+	UpLeft  UMETA(DisplayName = "Up Left"),     // ? líneas diagonales para las direcciones diagonales
+    UpRight UMETA(DisplayName = "Up Right"),
+    DownLeft UMETA(DisplayName = "Down Left"),
+    DownRight UMETA(DisplayName = "Down Right")
 };
 
 UCLASS()
